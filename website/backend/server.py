@@ -48,6 +48,11 @@ def predict():
             float(data["petal_width"])
         ]
 
+        if any(v <= 0 or v > 20 for v in features):
+            return jsonify({
+                "error": "Measurements must be positive numbers between 0.1 and 20 cm."
+            }), 400
+
         input_data = np.array([features])
 
         if scaler is not None:
@@ -61,16 +66,30 @@ def predict():
             2: "Iris Virginica"
         }
 
-        if isinstance(prediction, (int, np.integer)):
-            species = species_mapping.get(
-                int(prediction), str(prediction)
-            )
-        else:
-            species = str(prediction)
+        def map_label(label):
+            if isinstance(label, (int, np.integer)):
+                return species_mapping.get(int(label), str(label))
+            return str(label)
 
-        return jsonify({
-            "prediction": species
-        })
+        species = map_label(prediction)
+        species_key = species.lower().replace("iris ", "").strip()
+
+        response_payload = {
+            "prediction": species,
+            "species_key": species_key
+        }
+
+        if hasattr(model, "predict_proba"):
+            probs = model.predict_proba(input_data)[0]
+            classes = getattr(model, "classes_", [0, 1, 2])
+            prob_map = {
+                map_label(cls): round(float(p) * 100.0, 2)
+                for cls, p in zip(classes, probs)
+            }
+            response_payload["probabilities"] = prob_map
+            response_payload["confidence"] = round(float(np.max(probs)) * 100.0, 2)
+
+        return jsonify(response_payload)
 
     except Exception as e:
         return jsonify({

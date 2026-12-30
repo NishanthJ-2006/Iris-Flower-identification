@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Botanical — Flower Identification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <a href="#home" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="36" rx="10" fill="rgba(255,255,255,0.12)"/>
+                    <path d="M18 8 C13 14 13 22 18 28 C23 22 23 14 18 8 Z" fill="#cde2c9"/>
+                    <path d="M18 27 C12 24 9 19 10 14 C14 16 17 21 18 27 Z" fill="rgba(205,226,201,0.58)"/>
+                    <path d="M18 27 C24 24 27 19 26 14 C22 16 19 21 18 27 Z" fill="rgba(205,226,201,0.58)"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <strong>IRIS</strong>
+                <small>Botanical ML</small>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#home">Home</a>
+            <a href="#how">How It Works</a>
+            <a href="#predict">Classify</a>
+            <a href="#about">Species</a>
+            <a href="#predict" class="nav-cta">Try Model</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content reveal">
+                <p class="eyebrow">Botanical Machine Learning Studio</p>
+                <h1>Identify <span>Iris Flowers</span> with Calm Precision</h1>
+                <p class="hero-copy">
+                    Classify <em>Iris Setosa</em>, <em>Iris Versicolor</em>, and
+                    <em>Iris Virginica</em> from four simple sepal and petal measurements
+                    using a standardized K-Nearest Neighbors model.
+                </p>
+                <div class="hero-actions">
+                    <a href="#predict" class="btn-primary">Start Classification →</a>
+                    <a href="#about" class="btn-ghost">Explore Species</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>03</strong>
+                        <span>Iris Species</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat-item">
+                        <strong>93.3%</strong>
+                        <span>Test Accuracy</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat-item">
+                        <strong>150</strong>
+                        <span>Reference Samples</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="photo-frame">
+                    <img src="hero-iris.jpg"
+                         alt="Three fresh Iris flower specimens arranged on ivory linen">
+                </div>
+                <div class="floating-badge badge-top">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>KNN Classifier · k = 5</span>
+                </div>
+                <div class="floating-badge badge-bottom">
+                    <small>FEATURES</small>
+                    <strong>Sepal &amp; Petal (cm)</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="steps-strip" id="how">
+            <div class="section-shell">
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <span class="step-num">01</span>
+                        <div>
+                            <h3>Measure</h3>
+                            <p>Slide or enter sepal and petal lengths and widths in centimeters.</p>
+                        </div>
+                    </article>
+                    <article class="step-card reveal">
+                        <span class="step-num">02</span>
+                        <div>
+                            <h3>Standardize</h3>
+                            <p>Your measurements are scaled with the model's exact <code>StandardScaler</code>.</p>
+                        </div>
+                    </article>
+                    <article class="step-card reveal">
+                        <span class="step-num">03</span>
+                        <div>
+                            <h3>Classify</h3>
+                            <p>The KNN API predicts the species and returns confidence probabilities.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="prediction" id="predict">
+            <div class="section-shell">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Smart Classification</p>
+                    <h2>Identify Your Iris Flower</h2>
+                    <p class="description">
+                        Adjust the sliders or choose a specimen preset below to predict the
+                        species and view class probability estimates.
+                    </p>
+                </div>
+
+                <div class="classifier-layout reveal">
+                    <div class="form-card">
+                        <div class="preset-bar">
+                            <span class="preset-label">Try a specimen preset</span>
+                            <div class="preset-buttons">
+                                <button type="button" class="preset-pill" data-preset="setosa">Setosa</button>
+                                <button type="button" class="preset-pill" data-preset="versicolor">Versicolor</button>
+                                <button type="button" class="preset-pill" data-preset="virginica">Virginica</button>
+                            </div>
+                        </div>
+
+                        <div class="input-list">
+                            <div class="input-row">
+                                <div class="input-head">
+                                    <label for="sepal_length">Sepal Length</label>
+                                    <span class="unit-badge"><input type="number" id="sepal_length" value="5.1" step="0.1" min="0.1" max="10.0"> cm</span>
+                                </div>
+                                <input type="range" id="sepal_length_range" min="4.0" max="8.0" step="0.1" value="5.1" aria-label="Sepal Length slider">
+                                <div class="range-hints"><span>4.0 cm</span><span>8.0 cm</span></div>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-head">
+                                    <label for="sepal_width">Sepal Width</label>
+                                    <span class="unit-badge"><input type="number" id="sepal_width" value="3.5" step="0.1" min="0.1" max="10.0"> cm</span>
+                                </div>
+                                <input type="range" id="sepal_width_range" min="2.0" max="4.5" step="0.1" value="3.5" aria-label="Sepal Width slider">
+                                <div class="range-hints"><span>2.0 cm</span><span>4.5 cm</span></div>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-head">
+                                    <label for="petal_length">Petal Length</label>
+                                    <span class="unit-badge"><input type="number" id="petal_length" value="1.4" step="0.1" min="0.1" max="10.0"> cm</span>
+                                </div>
+                                <input type="range" id="petal_length_range" min="1.0" max="7.0" step="0.1" value="1.4" aria-label="Petal Length slider">
+                                <div class="range-hints"><span>1.0 cm</span><span>7.0 cm</span></div>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-head">
+                                    <label for="petal_width">Petal Width</label>
+                                    <span class="unit-badge"><input type="number" id="petal_width" value="0.2" step="0.1" min="0.1" max="10.0"> cm</span>
+                                </div>
+                                <input type="range" id="petal_width_range" min="0.1" max="2.6" step="0.1" value="0.2" aria-label="Petal Width slider">
+                                <div class="range-hints"><span>0.1 cm</span><span>2.6 cm</span></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="predict-btn" id="predict-btn">
+                                Identify Flower →
+                            </button>
+                            <button type="button" class="reset-btn" id="reset-btn">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="result" class="result-panel result-idle" aria-live="polite">
+                        <div class="result-empty">
+                            <div class="empty-emblem" aria-hidden="true">
+                                <svg viewBox="0 0 120 110" width="96" height="88" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="translate(60,58) scale(0.9)">
+                                        <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#568b5f" fill-opacity="0.72"/>
+                                        <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#7b5391" fill-opacity="0.45"/>
+                                        <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#586ba4" fill-opacity="0.45"/>
+                                        <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.38"/>
+                                        <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.38"/>
+                                        <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                        <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="eyebrow">Ready to Classify</p>
+                            <h3>Your prediction will appear here</h3>
+                            <p class="empty-note">
+                                Click <strong>Identify Flower</strong> or pick a specimen preset
+                                to inspect the predicted species and probability breakdown.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="section-shell">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Field Guide</p>
+                    <h2>Three Iris Species</h2>
+                    <p class="description">
+                        Reference measurement ranges across all 150 flowers in the classic Iris dataset.
+                    </p>
+                </div>
+
+                <div class="species-grid">
+                    <article class="species-card accent-setosa reveal">
+                        <div class="species-head">
+                            <div>
+                                <h3>Iris Setosa</h3>
+                                <p class="latin">Iris setosa</p>
+                            </div>
+                            <svg viewBox="0 0 120 110" width="76" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <g transform="translate(60,58) scale(0.72)">
+                                    <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#586ba4" fill-opacity="0.88"/>
+                                    <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#586ba4" fill-opacity="0.58"/>
+                                    <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#586ba4" fill-opacity="0.58"/>
+                                    <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                    <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="species-desc">
+                            Distinctly compact, slender petals paired with broad sepals — cleanly separated from the other two species.
+                        </p>
+                        <div class="range-grid">
+                            <div class="range-chip"><small>Sepal L</small><strong>4.3–5.8 cm</strong></div>
+                            <div class="range-chip"><small>Sepal W</small><strong>2.3–4.4 cm</strong></div>
+                            <div class="range-chip"><small>Petal L</small><strong>1.0–1.9 cm</strong></div>
+                            <div class="range-chip"><small>Petal W</small><strong>0.1–0.6 cm</strong></div>
+                        </div>
+                        <button type="button" class="card-action" data-load-species="setosa">Load Setosa Sample →</button>
+                    </article>
+
+                    <article class="species-card accent-versicolor reveal">
+                        <div class="species-head">
+                            <div>
+                                <h3>Iris Versicolor</h3>
+                                <p class="latin">Iris versicolor</p>
+                            </div>
+                            <svg viewBox="0 0 120 110" width="76" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <g transform="translate(60,58) scale(0.90)">
+                                    <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#7b5391" fill-opacity="0.88"/>
+                                    <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#7b5391" fill-opacity="0.58"/>
+                                    <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#7b5391" fill-opacity="0.58"/>
+                                    <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                    <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="species-desc">
+                            Balanced mid-sized proportions across both sepals and petals, bridging the compact Setosa and large Virginica.
+                        </p>
+                        <div class="range-grid">
+                            <div class="range-chip"><small>Sepal L</small><strong>4.9–7.0 cm</strong></div>
+                            <div class="range-chip"><small>Sepal W</small><strong>2.0–3.4 cm</strong></div>
+                            <div class="range-chip"><small>Petal L</small><strong>3.0–5.1 cm</strong></div>
+                            <div class="range-chip"><small>Petal W</small><strong>1.0–1.8 cm</strong></div>
+                        </div>
+                        <button type="button" class="card-action" data-load-species="versicolor">Load Versicolor Sample →</button>
+                    </article>
+
+                    <article class="species-card accent-virginica reveal">
+                        <div class="species-head">
+                            <div>
+                                <h3>Iris Virginica</h3>
+                                <p class="latin">Iris virginica</p>
+                            </div>
+                            <svg viewBox="0 0 120 110" width="76" height="70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <g transform="translate(60,58) scale(1.06)">
+                                    <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#2f6b55" fill-opacity="0.88"/>
+                                    <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#2f6b55" fill-opacity="0.58"/>
+                                    <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#2f6b55" fill-opacity="0.58"/>
+                                    <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
+                                    <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                    <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="species-desc">
+                            The largest species in the dataset, recognizable by its elongated petals and noticeably wider petal tips.
+                        </p>
+                        <div class="range-grid">
+                            <div class="range-chip"><small>Sepal L</small><strong>4.9–7.9 cm</strong></div>
+                            <div class="range-chip"><small>Sepal W</small><strong>2.2–3.8 cm</strong></div>
+                            <div class="range-chip"><small>Petal L</small><strong>4.5–6.9 cm</strong></div>
+                            <div class="range-chip"><small>Petal W</small><strong>1.4–2.5 cm</strong></div>
+                        </div>
+                        <button type="button" class="card-action" data-load-species="virginica">Load Virginica Sample →</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <strong>IRIS BOTANICAL</strong>
+            <p>© 2026 Iris Flower Identification &nbsp;·&nbsp; Machine Learning Project (Flask + KNN)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
