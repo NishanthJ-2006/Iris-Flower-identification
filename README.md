@@ -46,17 +46,20 @@ Along with the prediction, it shows **how sure the model is** (probability bars 
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    A["4 Flower Measurements (cm)"] --> B["StandardScaler (scaler.pkl)"]
-    B --> C["KNN Model, k = 5 (iris_model.pkl)"]
-    C --> D["Predicted Species + Probabilities"]
+```text
+Enter 4 flower sizes
+        ↓
+Put numbers on the same scale
+        ↓
+Find the 5 closest flowers
+        ↓
+Show the flower name and score
 ```
 
-1. You enter **sepal length**, **sepal width**, **petal length**, and **petal width** in centimeters.
-2. **StandardScaler** adjusts all four numbers to the same scale so bigger numbers do not overpower smaller ones.
-3. **KNN (`k = 5`)** finds the 5 closest known flowers from the training data and picks the most common type among them.
-4. The app displays the predicted flower name along with each flower's vote share as a percentage.
+1. Enter the petal and sepal sizes in centimeters.
+2. The app puts all four numbers on the same scale.
+3. The model checks the 5 closest flowers it learned from.
+4. It picks the best match and shows the result.
 
 ---
 
