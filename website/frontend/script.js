@@ -80,21 +80,21 @@ const PRESETS = {
 const SPECIES_INFO = {
     setosa: {
         label: "Iris Setosa",
-        color: "#586ba4",
+        color: "#4f63b8",
         scale: 0.72,
         badge: "Distinctly compact petals",
         description: "Easily recognized by its short, slender petals and proportionally broad sepals."
     },
     versicolor: {
         label: "Iris Versicolor",
-        color: "#7b5391",
+        color: "#7c3aed",
         scale: 0.90,
         badge: "Balanced mid-size proportions",
         description: "Occupies the middle range across both sepal and petal measurements."
     },
     virginica: {
         label: "Iris Virginica",
-        color: "#2f6b55",
+        color: "#6b21a8",
         scale: 1.06,
         badge: "Long, wide petals & sepals",
         description: "The largest of the three species, marked by elongated petals and wider petal tips."
@@ -111,9 +111,9 @@ function buildFlowerSvg(speciesKey) {
                 <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="${info.color}" fill-opacity="0.88"/>
                 <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="${info.color}" fill-opacity="0.58"/>
                 <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="${info.color}" fill-opacity="0.58"/>
-                <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
-                <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.45"/>
-                <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#4c1d95" fill-opacity="0.58"/>
+                <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#4c1d95" fill-opacity="0.58"/>
+                <path d="M0,4 C-2,20 -1,36 0,46" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" fill="none"/>
                 <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
             </g>
         </svg>
@@ -159,12 +159,12 @@ function setResultIdle() {
             <div class="empty-emblem" aria-hidden="true">
                 <svg viewBox="0 0 120 110" width="96" height="88" xmlns="http://www.w3.org/2000/svg">
                     <g transform="translate(60,58) scale(0.9)">
-                        <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#568b5f" fill-opacity="0.72"/>
-                        <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#7b5391" fill-opacity="0.45"/>
-                        <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#586ba4" fill-opacity="0.45"/>
-                        <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#35684e" fill-opacity="0.38"/>
-                        <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#35684e" fill-opacity="0.38"/>
-                        <path d="M0,4 C-2,20 -1,36 0,46" stroke="#2c5840" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <path d="M0,0 C-10,-20 -12,-42 0,-48 C12,-42 10,-20 0,0 Z" fill="#a855f7" fill-opacity="0.78"/>
+                        <path d="M0,0 C-24,-10 -40,-24 -36,-34 C-24,-34 -10,-16 0,0 Z" fill="#c084fc" fill-opacity="0.52"/>
+                        <path d="M0,0 C24,-10 40,-24 36,-34 C24,-34 10,-16 0,0 Z" fill="#818cf8" fill-opacity="0.52"/>
+                        <path d="M0,2 C-18,6 -36,18 -30,28 C-18,30 -6,16 0,2 Z" fill="#6d28d9" fill-opacity="0.48"/>
+                        <path d="M0,2 C18,6 36,18 30,28 C18,30 6,16 0,2 Z" fill="#6d28d9" fill-opacity="0.48"/>
+                        <path d="M0,4 C-2,20 -1,36 0,46" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" fill="none"/>
                         <circle cx="0" cy="-2" r="4" fill="#f3d98b"/>
                     </g>
                 </svg>
