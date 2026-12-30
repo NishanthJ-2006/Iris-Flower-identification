@@ -1,4 +1,60 @@
 const API_URL = "http://localhost:5000/predict";
+const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+function predictLocally(inputData) {
+    const model = window.IRIS_MODEL_DATA;
+    if (!model) {
+        throw new Error("Local model data is not available.");
+    }
+
+    const raw = [
+        inputData.sepal_length,
+        inputData.sepal_width,
+        inputData.petal_length,
+        inputData.petal_width
+    ];
+    const scaled = raw.map((val, i) => (val - model.mean[i]) / model.scale[i]);
+
+    const distances = model.fit_X.map((row, idx) => {
+        let sumSq = 0;
+        for (let i = 0; i < 4; i++) {
+            const diff = scaled[i] - row[i];
+            sumSq += diff * diff;
+        }
+        return { dist: sumSq, label: model.fit_y[idx] };
+    });
+
+    distances.sort((a, b) => a.dist - b.dist);
+
+    const k = model.k || 5;
+    const votes = [0, 0, 0];
+    for (let i = 0; i < k; i++) {
+        votes[distances[i].label] += 1;
+    }
+
+    let bestClass = 0;
+    for (let c = 1; c < votes.length; c++) {
+        if (votes[c] > votes[bestClass]) {
+            bestClass = c;
+        }
+    }
+
+    const probabilities = {};
+    model.classes.forEach((label, idx) => {
+        probabilities[label] = Math.round((votes[idx] / k) * 10000) / 100;
+    });
+
+    const prediction = model.classes[bestClass];
+    const speciesKey = prediction.toLowerCase().replace("iris ", "").trim();
+
+    return {
+        prediction,
+        species_key: speciesKey,
+        probabilities,
+        confidence: Math.round((votes[bestClass] / k) * 10000) / 100,
+        source: "browser"
+    };
+}
 
 const PRESETS = {
     setosa: {
@@ -219,18 +275,31 @@ async function predictFlower() {
     `;
 
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(inputData)
-        });
+        let data = null;
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "Prediction failed");
+        if (IS_LOCAL_HOST) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(inputData)
+                });
+                const json = await response.json();
+                if (!response.ok) {
+                    throw new Error(json.error || "Prediction failed");
+                }
+                data = json;
+            } catch (apiError) {
+                if (window.IRIS_MODEL_DATA) {
+                    data = predictLocally(inputData);
+                } else {
+                    throw apiError;
+                }
+            }
+        } else {
+            data = predictLocally(inputData);
         }
 
         renderPrediction(data, inputData);
