@@ -218,9 +218,3 @@ Every push or pull request to `main` runs `.github/workflows/ci.yml`, which:
 - Compare KNN with other simple models like Decision Tree or Random Forest.
 - Add real photos for each individual flower species in the field guide.
 - Let users download or save their past predictions.
-
----
-
-## Author
-
-Built by **Nishanth J** as a hands-on machine learning project for Iris flower classification.
