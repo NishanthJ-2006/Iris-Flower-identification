@@ -121,34 +121,6 @@ All Setosa and Versicolor test flowers were predicted correctly. Only 2 Virginic
 
 ---
 
-## Project Folders
-
-```text
-Iris-Flower-identification/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                  # Automatic checks on push/PR
-├── website/
-│   ├── backend/
-│   │   ├── server.py               # Flask prediction API
-│   │   └── requirements.txt        # Backend packages
-│   └── frontend/
-│       ├── index.html              # Web app page
-│       ├── style.css               # Botanical styling
-│       ├── script.js               # Sliders, presets, API + browser KNN
-│       ├── model-data.js           # Exported KNN + scaler data (5.2 KB)
-│       └── hero-iris.jpg           # Hero image of all three Iris flowers
-├── app.py                          # Streamlit dashboard (3 pages)
-├── index.html                      # Redirects GitHub Pages root to website/frontend/
-├── iris_model.pkl                  # Saved KNN model
-├── scaler.pkl                      # Saved StandardScaler
-├── requirements.txt                # Streamlit app packages
-├── .nojekyll                       # Serves static files as-is on GitHub Pages
-└── .gitignore                      # Keeps local caches and .venv out of Git
-```
-
----
-
 ## Flask API Endpoints
 
 When you run `website/backend/server.py`, the API runs on `http://localhost:5000`.
