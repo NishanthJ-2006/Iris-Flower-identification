@@ -1,7 +1,7 @@
 streamlit
 numpy
 pandas
+altair
 scikit-learn
 joblib
-matplotlib
 pillow

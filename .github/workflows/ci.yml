@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            website/backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r website/backend/requirements.txt
+
+      - name: Syntax check Python files
+        run: python -m py_compile app.py website/backend/server.py
+
+      - name: Test Streamlit app (all pages & presets)
+        run: |
+          python - <<'EOF'
+          from streamlit.testing.v1 import AppTest
+
+          at = AppTest.from_file("app.py").run(timeout=30)
+          assert not at.exception, f"Classify init failed: {at.exception}"
+
+          for idx in range(4):
+              at.button[idx].click().run(timeout=30)
+              assert not at.exception, f"Preset button {idx} failed: {at.exception}"
+
+          at.sidebar.radio[0].set_value("Species Guide").run(timeout=30)
+          assert not at.exception, f"Species Guide failed: {at.exception}"
+
+          at.sidebar.radio[0].set_value("Model Insights").run(timeout=30)
+          assert not at.exception, f"Model Insights failed: {at.exception}"
+
+          print("Streamlit checks passed.")
+          EOF
+
+      - name: Test Flask prediction API
+        run: |
+          python - <<'EOF'
+          import sys
+          sys.path.insert(0, "website/backend")
+          import server
+
+          client = server.app.test_client()
+          home = client.get("/")
+          assert home.status_code == 200, home.data
+
+          cases = [
+              ({"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}, "Iris Setosa", "setosa"),
+              ({"sepal_length": 6.0, "sepal_width": 2.9, "petal_length": 4.5, "petal_width": 1.5}, "Iris Versicolor", "versicolor"),
+              ({"sepal_length": 6.9, "sepal_width": 3.1, "petal_length": 5.4, "petal_width": 2.1}, "Iris Virginica", "virginica"),
+          ]
+          for payload, expected_pred, expected_key in cases:
+              res = client.post("/predict", json=payload)
+              assert res.status_code == 200, res.data
+              data = res.get_json()
+              assert data["prediction"] == expected_pred, data
+              assert data["species_key"] == expected_key, data
+              assert "confidence" in data and "probabilities" in data, data
+              print(payload, "->", data["prediction"], f"({data['confidence']}%)")
+
+          print("Flask API checks passed.")
+          EOF
